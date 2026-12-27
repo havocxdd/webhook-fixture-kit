@@ -1,0 +1,1 @@
+{"event":"invoice.created","data":{"id":"demo-1","amount":1250,"email":"demo@example.invalid","access_token":"fictional-secret"}}

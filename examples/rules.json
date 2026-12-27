@@ -1,0 +1,7 @@
+[
+ {"pointer":"/request/method","equals":"POST"},
+ {"pointer":"/request/body/event","equals":"invoice.created"},
+ {"pointer":"/request/body/data/amount","type":"integer"},
+ {"pointer":"/request/body/data/email","equals":"[REDACTED]"},
+ {"pointer":"/request/headers/authorization","equals":"[REDACTED]"}
+]
