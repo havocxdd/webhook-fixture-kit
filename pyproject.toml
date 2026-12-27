@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,10 +8,17 @@ version = "0.1.0"
 description = "Offline webhook fixture sanitization, inspection, and contract tests."
 readme = "README.md"
 requires-python = ">=3.10"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
 keywords = ["webhook", "testing", "fixtures", "automation", "json", "development"]
 classifiers = ["Development Status :: 3 - Alpha", "Environment :: Console", "Programming Language :: Python :: 3"]
+
+[project.urls]
+Homepage = "https://github.com/havocxdd/webhook-fixture-kit"
+Repository = "https://github.com/havocxdd/webhook-fixture-kit"
+Issues = "https://github.com/havocxdd/webhook-fixture-kit/issues"
+Changelog = "https://github.com/havocxdd/webhook-fixture-kit/blob/main/CHANGELOG.md"
 
 [project.scripts]
 webhook-fixture-kit = "webhook_fixture_kit.cli:main"
