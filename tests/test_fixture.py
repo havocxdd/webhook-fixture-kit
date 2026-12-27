@@ -1,8 +1,29 @@
+import io
+import json
+from contextlib import redirect_stdout
+from webhook_fixture_kit.cli import main
 import tempfile
 import unittest
 from pathlib import Path
 from webhook_fixture_kit.cli import FixtureError,REDACTED,fixture,sanitize,verify,resolve,json_equal,write_new
 class FixtureTests(unittest.TestCase):
+    def test_cli_fixture_lifecycle(self):
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
+            body, saved, rules, other = [str(Path(folder) / name) for name in
+                                         ("body.json", "saved.json", "rules.json", "other.json")]
+            Path(body).write_text('{"event":"created","accessToken":"synthetic"}', encoding="utf-8")
+            self.assertEqual(main(["make", "--body", body, "--out", saved]), 0)
+            data = json.loads(Path(saved).read_text(encoding="utf-8"))
+            self.assertEqual(data["request"]["body"]["accessToken"], REDACTED)
+            for event, status in (("created", 0), ("deleted", 1)):
+                rule = {"pointer": "/request/body/event", "equals": event}
+                Path(rules).write_text(json.dumps([rule]), encoding="utf-8")
+                self.assertEqual(main(["verify", saved, rules]), status)
+            self.assertEqual(main(["compare", saved, saved]), 0)
+            data["request"]["body"]["event"] = "deleted"
+            Path(other).write_text(json.dumps(data), encoding="utf-8")
+            self.assertEqual(main(["compare", saved, other]), 1)
+
     def test_recursive_redaction(self):
         self.assertEqual(sanitize({"items":[{"accessToken":"s","Name":"demo"}]}),{"items":[{"accessToken":REDACTED,"Name":"demo"}]})
     def test_headers(self):
